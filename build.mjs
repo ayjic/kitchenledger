@@ -8,9 +8,10 @@ if (existsSync('.env')) {
     if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
   }
 }
-const site = ['index.html', 'styles.css', 'app.js', 'favicon.svg'];
+const site = ['index.html', 'styles.css', 'app.js', 'favicon.svg', 'speed-insights.js'];
 const umd = 'node_modules/@supabase/supabase-js/dist/umd/supabase.js';
-const missing = [...site, umd].filter((f) => !existsSync(f));
+const speedInsights = 'node_modules/@vercel/speed-insights/dist/index.mjs';
+const missing = [...site, umd, speedInsights].filter((f) => !existsSync(f));
 if (missing.length) { console.error('Missing:', missing.join(', '), '(run npm install first)'); process.exit(1); }
 try { new vm.Script(readFileSync('app.js', 'utf8')); } catch (e) { console.error('app.js syntax error:', e.message); process.exit(1); }
 JSON.parse(readFileSync('vercel.json', 'utf8'));
@@ -23,5 +24,6 @@ rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist');
 site.forEach((f) => copyFileSync(f, `dist/${f}`));
 copyFileSync(umd, 'dist/supabase.js');
+copyFileSync(speedInsights, 'dist/speed-insights-lib.js');
 writeFileSync('dist/config.js', 'window.APP_CONFIG=' + JSON.stringify({ url, anonKey }).replace(/</g, '\\u003c') + ';\n');
 console.log('Build OK: dist/ is ready.');

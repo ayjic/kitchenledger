@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitchen Ledger</title>
+<meta name="description" content="Track your meals day by day and keep a record for the whole month.">
+<meta name="theme-color" content="#FFF8F7">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&family=Gentium+Book+Plus:wght@400;700&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<section id="setup" class="setup" hidden>
+  <h1>Connect your database</h1>
+  <p>This site needs a Supabase project before anyone can sign in. Add <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> as environment variables, then build again. The README has the three steps.</p>
+</section>
+
+<section id="auth" class="gate" hidden>
+  <div class="brandpane">
+    <p class="logo"><i aria-hidden="true"></i>Kitchen Ledger</p>
+    <h1>Write the week down. Tick it off. Keep the record.</h1>
+    <p>Every meal you eat is saved against its date, so by the end of the month you have a real record, not a guess.</p>
+  </div>
+  <div class="formpane">
+    <div class="authcard">
+      <h2 id="auth-h">Welcome back</h2>
+      <div class="seg" role="tablist" aria-label="Sign in or create an account">
+        <button type="button" id="m-in" role="tab" aria-selected="true">Sign in</button>
+        <button type="button" id="m-up" role="tab" aria-selected="false" tabindex="-1">Create account</button>
+      </div>
+      <form id="auth-form" novalidate>
+        <label>Email<input id="email" type="email" autocomplete="email" required></label>
+        <label id="id-row" hidden>Your ID<input id="mid" type="text" autocomplete="username" maxlength="32" placeholder="Letters, numbers . _ -"><small>3–32 characters. Shown on your dashboard.</small></label>
+        <label>Password<input id="pw" type="password" autocomplete="current-password" minlength="8" required><small id="pw-hint" hidden>At least 8 characters.</small></label>
+        <p id="auth-msg" role="alert"></p>
+        <button class="btn" type="submit" id="auth-btn">Sign in</button>
+      </form>
+      <p class="fine">Your password is handled by Supabase Auth and is never stored by this site.</p>
+    </div>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header class="top"><div class="in">
+    <p class="logo"><i aria-hidden="true"></i>Kitchen Ledger</p>
+    <div class="who"><b id="who-id"></b><span id="who-mail"></span></div>
+    <button class="btn alt sm" type="button" id="out">Sign out</button>
+  </div></header>
+
+  <main id="main" class="dash">
+    <section class="greet" aria-labelledby="g-title">
+      <div><h1 id="g-title"></h1><p id="g-sub"></p></div>
+      <div class="tiles">
+        <div class="ring" role="img" id="ring" aria-label="Meals eaten">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" id="ring-fg" cx="50" cy="50" r="42"/></svg>
+          <span id="ring-n">0/0</span>
+        </div>
+        <div class="tile"><span>Eaten</span><b id="t-kcal">0 kcal</b></div>
+        <div class="tile"><span>Complete days</span><b id="t-days">0</b></div>
+      </div>
+    </section>
+
+    <div class="cols">
+      <section class="panel" aria-label="Day tracker">
+        <div class="week" id="wk" role="group" aria-label="Choose a day this week"></div>
+        <div class="dnav">
+          <button class="icon" type="button" id="d-prev" aria-label="Previous day">‹</button>
+          <div><h2 id="d-title"></h2><p id="d-sub"></p></div>
+          <button class="icon" type="button" id="d-next" aria-label="Next day">›</button>
+          <button class="btn alt sm" type="button" id="d-today">Today</button>
+        </div>
+        <div class="sheet" id="sheet"><ul class="rows" id="rows"></ul></div>
+        <div class="foot"><strong>Day total</strong><span class="big" id="d-kcal">0 kcal</span><span class="mono" id="d-eaten"></span></div>
+        <details class="rules"><summary>Shake rules</summary><p>One shake a day at most, on Mon, Wed and Fri, unless the person who approved it gave you a different amount. Use one product per shake, never both together, and never go above the label’s daily limit.</p></details>
+      </section>
+
+      <aside class="panel" aria-label="Month record">
+        <div class="mnav">
+          <button class="icon" type="button" id="m-prev" aria-label="Previous month">‹</button>
+          <h2 id="m-title"></h2>
+          <button class="icon" type="button" id="m-next" aria-label="Next month">›</button>
+        </div>
+        <div class="cal" id="cal" role="group" aria-label="Month calendar"></div>
+        <p class="legend"><span>Less</span><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i><span>All meals</span></p>
+        <dl class="stats" id="stats"></dl>
+        <button class="btn" type="button" id="exp">Download this month (CSV)</button>
+      </aside>
+    </div>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

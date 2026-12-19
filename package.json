@@ -1,0 +1,12 @@
+{
+  "name": "kitchen-ledger",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Meal tracker with email login and a Supabase database.",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "npm run build && npx --yes serve dist"
+  },
+  "dependencies": { "@supabase/supabase-js": "^2.45.0" },
+  "engines": { "node": ">=18" }
+}
